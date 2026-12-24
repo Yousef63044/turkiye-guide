@@ -29,6 +29,8 @@
   });
 
   var items = document.querySelectorAll('.reveal');
+  /* reveal-failsafe: nothing may stay invisible if the observer never fires */
+  setTimeout(function () { items.forEach(function (el) { el.classList.add('in'); }); }, 2500);
   if ('IntersectionObserver' in window && items.length) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
